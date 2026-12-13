@@ -21,28 +21,32 @@
       <p class="page-lead">Вкладки, ответы на вопросы и окно записи.</p>
       <section class="section-card">
         <h2>Информация</h2>
-        <!-- TODO 1: data-bs-toggle и data-bs-target для вкладок -->
         <ul class="nav nav-tabs" id="campusTabs" role="tablist">
           <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="courses-tab" type="button">
+            <button class="nav-link active" id="courses-tab" type="button" role="tab"
+              data-bs-toggle="tab" data-bs-target="#courses"
+              aria-controls="courses" aria-selected="true">
               Курсы
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="schedule-tab" type="button">
+            <button class="nav-link" id="schedule-tab" type="button" role="tab"
+              data-bs-toggle="tab" data-bs-target="#schedule"
+              aria-controls="schedule" aria-selected="false" tabindex="-1">
               Расписание
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="contacts-tab" type="button">
+            <button class="nav-link" id="contacts-tab" type="button" role="tab"
+              data-bs-toggle="tab" data-bs-target="#contacts"
+              aria-controls="contacts" aria-selected="false" tabindex="-1">
               Контакты
             </button>
           </li>
         </ul>
-        <!-- TODO 2: первая панель должна быть видна -->
         <div class="tab-content" id="campusContent">
           <div
-            class="tab-pane fade"
+            class="tab-pane fade show active"
             id="courses"
             role="tabpanel"
             aria-labelledby="courses-tab"
@@ -78,15 +82,15 @@
       </section>
       <section class="section-card">
         <h2>Частые вопросы</h2>
-        <!-- TODO 3: атрибуты и классы аккордеона -->
         <div class="accordion" id="faq">
           <div class="accordion-item">
             <h3 class="accordion-header" id="question1">
-              <button class="accordion-button" type="button">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                data-bs-target="#answer1" aria-expanded="true" aria-controls="answer1">
                 Какие навыки нужны для начала?
               </button>
             </h3>
-            <div id="answer1" class="accordion-collapse collapse">
+            <div id="answer1" class="accordion-collapse collapse show" aria-labelledby="question1" data-bs-parent="#faq">
               <div class="accordion-body">
                 Достаточно базовых знаний HTML и умения работать с браузером.
               </div>
@@ -94,11 +98,12 @@
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header" id="question2">
-              <button class="accordion-button collapsed" type="button">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#answer2" aria-expanded="false" aria-controls="answer2">
                 Можно ли заниматься самостоятельно?
               </button>
             </h3>
-            <div id="answer2" class="accordion-collapse collapse">
+            <div id="answer2" class="accordion-collapse collapse" aria-labelledby="question2" data-bs-parent="#faq">
               <div class="accordion-body">
                 Да, практические задания доступны для самостоятельной
                 тренировки.
@@ -107,11 +112,12 @@
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header" id="question3">
-              <button class="accordion-button collapsed" type="button">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#answer3" aria-expanded="false" aria-controls="answer3">
                 Как проверить результат?
               </button>
             </h3>
-            <div id="answer3" class="accordion-collapse collapse">
+            <div id="answer3" class="accordion-collapse collapse" aria-labelledby="question3" data-bs-parent="#faq">
               <div class="accordion-body">
                 Откройте DevTools и сравните поведение с условиями задания.
               </div>
@@ -122,10 +128,8 @@
       <section class="section-card">
         <h2>Запись на обучение</h2>
         <p>Узнайте, как присоединиться к группе.</p>
-        <!-- TODO 4: атрибуты открытия модального окна -->
-        <button type="button" class="btn btn-primary">Записаться</button>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signupModal">Записаться</button>
       </section>
-      <!-- TODO 5: окно должно открываться и закрываться -->
       <div
         class="modal fade"
         id="signupModal"
@@ -139,7 +143,7 @@
               <h2 class="modal-title fs-5" id="signupTitle">Как записаться</h2>
               <button
                 type="button"
-                class="btn-close"
+                class="btn-close" data-bs-dismiss="modal"
                 aria-label="Закрыть"
               ></button>
             </div>
@@ -148,7 +152,7 @@
               окна.
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-outline-secondary">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
                 Отмена
               </button>
             </div>
